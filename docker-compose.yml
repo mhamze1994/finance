@@ -1,0 +1,17 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: financial-analysis-web
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: financial-analysis-api
+    ports:
+      - "3001:3001"

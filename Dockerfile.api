@@ -1,0 +1,14 @@
+FROM docker-mirror.liara.ir/library/node:22-bookworm-slim AS build
+WORKDIR /app
+COPY package.json ./
+COPY apps/api/package.json apps/api/package.json
+RUN npm install --workspace api
+COPY apps/api apps/api
+RUN npm run build --workspace api
+FROM docker-mirror.liara.ir/library/node:22-bookworm-slim
+WORKDIR /app
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/apps/api/dist ./dist
+COPY apps/api/package.json ./package.json
+EXPOSE 3001
+CMD ["node","dist/main.js"]
